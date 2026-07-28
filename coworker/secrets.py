@@ -6,6 +6,10 @@ The store holds profiles keyed by `connector[:account]`; values may be literals 
 
 v1 is a `0600` JSON file behind this interface; the interface is what callers depend on, so
 a Keychain / age-encrypted backend can swap in later without touching them.
+
+Threat-model note: secret values are resolved lazily at read time and are never logged,
+serialized to traces, or sent to the model. `_write` uses tempfile + `os.replace` for
+atomic rotation so a crash cannot leave a partial store.
 """
 
 from __future__ import annotations
